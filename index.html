@@ -41,6 +41,48 @@ a{color:inherit}
 </header>
 
 <style>
+.files{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px) 0}
+.files h2{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05}
+.files .intro{margin:6px 0 18px;color:var(--mute);max-width:70ch}
+.fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.fslot{position:relative;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;min-height:250px}
+.fslot.on{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 22%,transparent)}
+.fslot .hd{display:flex;align-items:baseline;gap:10px}
+.fslot .no{font:700 18px "Pixelify Sans",monospace;color:var(--mute)}
+.fslot .nm{font:700 34px/1 "Pixelify Sans",monospace;letter-spacing:.04em}
+.fslot .use{margin-left:auto;font:500 15px "Pixelify Sans",monospace;color:var(--red);white-space:nowrap}
+.hearts{display:flex;flex-wrap:wrap;gap:3px;min-height:20px}
+.ins{display:flex;gap:5px}
+.ins i{width:14px;height:14px;border-radius:3px;border:2px solid var(--ink);opacity:.25}
+.ins i.got{opacity:1;background:var(--gold)}
+.fslot .ln{font-size:14px;color:var(--mute);line-height:1.4}
+.fslot .ln b{color:var(--ink)}
+.fbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.fbtns button,.fbar label,.fbar button{min-height:40px;padding:5px 12px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer;display:inline-flex;align-items:center}
+.fbtns .go,.fnew button{background:var(--red);border-color:var(--red);color:#fff}
+.fbtns .warn{border-color:var(--red);color:var(--red)}
+.fnew{display:flex;flex-direction:column;gap:10px;margin:auto 0}
+.fnew input{font:700 26px "Pixelify Sans",monospace;letter-spacing:.06em;padding:8px 10px;border:3px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;text-transform:uppercase}
+.fnew small{color:var(--mute);font-size:13px}
+.fnew button{min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid var(--red);font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer;align-self:flex-start}
+.fempty{font:500 22px "Pixelify Sans",monospace;color:var(--mute)}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;font-size:14px;color:var(--mute)}
+.fbar a{color:var(--ink);font-weight:700}
+.fmsg{min-height:1.4em;margin-top:8px;font-size:14px;color:var(--ink)}
+@media(max-width:860px){.fs{grid-template-columns:minmax(0,1fr)}.fslot{min-height:0}}
+</style>
+<section class="files" id="files" aria-labelledby="filesH">
+  <h2 id="filesH">Choose a save file</h2>
+  <p class="intro">Your save file holds your editor changes and your tracker progress together. It lives in this browser; nothing is uploaded. Export it to back it up, move it to another device, or use it with copies of these pages saved on your computer.</p>
+  <div class="fs" id="fs"><div class="fslot"><span class="fempty">Loading…</span></div><div class="fslot"></div><div class="fslot"></div></div>
+  <div class="fbar">
+    <label>Import save file…<input id="fImport" type="file" accept=".ladxsav,.json,application/json" hidden></label>
+    <span>Want it offline? <a href="https://github.com/TheRogueMaverickYT/LADX-Palette-Editor/archive/refs/heads/main.zip">Download the site</a>, unzip it, open <code>index.html</code>, then import your save file there.</span>
+  </div>
+  <div class="fmsg" id="fMsg" role="status"></div>
+</section>
+
+<style>
 main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
 .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
 .slot{display:flex;flex-direction:column;background:var(--card);border:3px solid var(--sea);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .15s}
@@ -98,21 +140,156 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--m
 footer p{margin:6px 0;max-width:80ch}
 </style>
 <footer>
-  <p>The editor includes no game data: you load your own legally dumped ROM, and everything happens in this page. The tracker’s maps are pictures rendered from the game.</p>
+  <p>Save files stay in your browser on this device; clearing site data erases them, so export the ones you care about. The editor includes no game data: you load your own legally dumped ROM, and everything happens in this page. The tracker’s maps are pictures rendered from the game.</p>
   <p>Built on the <a href="https://github.com/zladx/LADX-Disassembly">zladx LADX disassembly</a>, the <a href="https://github.com/daid/LADXR">LADXR</a> location data and SameBoy’s <a href="https://github.com/LIJI32/SameBoy/blob/master/BESS.md">BESS</a> save-state format. Not affiliated with or endorsed by Nintendo.</p>
 </footer>
 
+<script id="lxs">/* LXS:BEGIN — generated from shared/saves.js by tools/sync-saves.py */
+/* LADX Toolkit save files, v1.
+   One copy of this script is inlined into each page (home, editor, tracker) so every page
+   still works when saved to disk on its own. Edit this file, then run tools/sync-saves.py.
+   Storage: IndexedDB "ladx-toolkit" (falls back to localStorage "ladx-toolkit.saves").
+   Shape: {v:1, active:"1"|"2"|"3"|null, files:{ "1":{name,created,updated,editor,tracker} }}
+   Exported file (.ladxsav): {format:"LADX Toolkit save file", v:1, name, created, updated, exported, editor, tracker} */
+window.LXS=(()=>{
+  const LS='ladx-toolkit.saves',DBN='ladx-toolkit',ST='kv',SLOTS=['1','2','3'],NAMEMAX=5,FORMAT='LADX Toolkit save file';
+  let st={v:1,active:null,files:{}},bound=null,idb=null,ch=null,chain=Promise.resolve();
+  const subs=[],pend={},timers={};
+  const blank=()=>({v:1,active:null,files:{}});
+  const emit=(type)=>subs.forEach(f=>{try{f(type)}catch(e){console.error(e)}});
+  function openDB(){return new Promise(res=>{try{const r=indexedDB.open(DBN,1);r.onupgradeneeded=()=>r.result.createObjectStore(ST);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
+  function idbGet(){return new Promise(res=>{try{const q=idb.transaction(ST).objectStore(ST).get('saves');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
+  function idbPut(v){return new Promise(res=>{try{const t=idb.transaction(ST,'readwrite');t.objectStore(ST).put(v,'saves');t.oncomplete=()=>res(true);t.onerror=()=>res(false);t.onabort=()=>res(false)}catch(e){res(false)}})}
+  async function read(){let v=null;if(idb)v=await idbGet();if(!v){try{v=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}}return v&&v.v===1&&v.files?v:blank()}
+  async function write(v){let ok=false;if(idb)ok=await idbPut(v);if(!ok){try{localStorage.setItem(LS,JSON.stringify(v));ok=true}catch(e){}}try{ch&&ch.postMessage('changed')}catch(e){}return ok}
+  /* every change re-reads storage first so two open pages never overwrite each other's sections */
+  function mutate(fn){chain=chain.then(async()=>{const v=await read();const r=fn(v);const ok=await write(v);st=v;if(!ok)emit('error');return r});return chain}
+  const legacy=()=>{const g=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};return{editor:g('ladx-pal-autosave'),tracker:g('koholint100.v1')}};
+  const cleanName=n=>String(n||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,NAMEMAX)||'LINK';
+  const ready=(async()=>{
+    idb=await openDB();st=await read();bound=st.active&&st.files[st.active]?st.active:null;
+    try{ch=new BroadcastChannel('ladx-toolkit-saves');ch.onmessage=async()=>{const prev=bound&&st.files[bound]&&st.files[bound].updated;st=await read();emit('external');void prev}}catch(e){}
+    return true})();
+  function flush(sec){const data=pend[sec];delete pend[sec];const id=bound;if(!id)return Promise.resolve();
+    return mutate(v=>{const f=v.files[id];if(!f)return;f[sec]=data;f.updated=Date.now()}).then(()=>emit('saved'))}
+  const api={
+    SLOTS,NAMEMAX,ready,
+    files:()=>st.files,
+    file:id=>st.files[id]||null,
+    activeId:()=>bound,
+    active:()=>bound?st.files[bound]||null:null,
+    get:sec=>{if(sec in pend)return pend[sec];const f=api.active();return f?f[sec]??null:null},
+    put(sec,data){if(!bound)return false;pend[sec]=data;clearTimeout(timers[sec]);timers[sec]=setTimeout(()=>flush(sec),350);return true},
+    flushAll(){return Promise.all(Object.keys(pend).map(s=>{clearTimeout(timers[s]);return flush(s)}))},
+    async select(id){await api.flushAll();await mutate(v=>{if(v.files[id])v.active=id});bound=st.files[id]?id:null;emit('switch')},
+    async create(id,name,useLegacy){const L=useLegacy?legacy():{};await mutate(v=>{const t=Date.now();v.files[id]={name:cleanName(name),created:t,updated:t,editor:L.editor||null,tracker:L.tracker||null};v.active=id});bound=id;emit('switch')},
+    async rename(id,name){await mutate(v=>{if(v.files[id]){v.files[id].name=cleanName(name);v.files[id].updated=Date.now()}});emit('saved')},
+    async erase(id){await api.flushAll();await mutate(v=>{delete v.files[id];if(v.active===id)v.active=null});if(bound===id)bound=null;emit('switch')},
+    async copy(from,to){await api.flushAll();await mutate(v=>{const f=v.files[from];if(f)v.files[to]=JSON.parse(JSON.stringify(Object.assign({},f,{updated:Date.now()})))});emit('saved')},
+    hasLegacy(){const L=legacy();return !!(L.editor&&L.editor.edits&&(Object.keys(L.editor.edits).length||(L.editor.gfx||[]).length||Object.keys(L.editor.text||{}).length))||!!(L.tracker&&L.tracker.done&&Object.keys(L.tracker.done).length)},
+    exportText(id){const f=st.files[id];if(!f)return null;return JSON.stringify({format:FORMAT,v:1,name:f.name,created:f.created,updated:f.updated,exported:Date.now(),editor:f.editor||null,tracker:f.tracker||null})},
+    async exportFile(id){await api.flushAll();const t=api.exportText(id);if(!t)return false;const f=st.files[id];
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=`${(f.name||'FILE').replace(/[^A-Za-z0-9 _-]/g,'_')||'FILE'}-file${id}.ladxsav`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return true},
+    parse(text){let j;try{j=JSON.parse(text)}catch(e){return null}if(!j||j.format!==FORMAT||j.v!==1)return null;return j},
+    async importText(text,id){const j=api.parse(text);if(!j)return false;await api.flushAll();
+      await mutate(v=>{v.files[id]={name:cleanName(j.name),created:j.created||Date.now(),updated:Date.now(),editor:j.editor||null,tracker:j.tracker||null};v.active=id});bound=id;emit('switch');return true},
+    firstEmpty:()=>SLOTS.find(s=>!st.files[s])||null,
+    on(f){subs.push(f)},
+    /* summaries for slot cards */
+    stats(f){const d=(f&&f.tracker&&f.tracker.done)||{},e=(f&&f.editor)||{};const n=p=>Object.keys(d).filter(k=>k.startsWith(p)).length;
+      return{hearts:3+n('hc')+Math.floor(n('hp')/4),pieces:n('hp')%4,instruments:Array.from({length:8},(_,i)=>!!d['in'+(i+1)]),shells:n('sh'),
+        pct:f&&f.tracker&&typeof f.tracker.pct==='number'?f.tracker.pct:0,
+        palettes:Object.keys(e.edits||{}).length,gfx:(()=>{const t=new Set();for(const [o,h] of (e.gfx||[]))for(let k=0;k<h.length/2;k++)t.add((o+k)>>4);return t.size})(),dialogs:Object.keys(e.text||{}).length}},
+    /* compact picker used inside the editor and tracker */
+    mountChip(host){
+      if(!document.getElementById('lxs-css')){const s=document.createElement('style');s.id='lxs-css';s.textContent=`
+.lxs-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border-radius:8px;border:2px solid #f6efd6;background:#1d3a6e;color:#f6efd6;font:600 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.lxs-chip b{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:500;font-size:15px}
+.lxs-dlg{border:3px solid #1d3a6e;border-radius:12px;padding:18px;max-width:min(480px,94vw);width:100%;background:#fffaf0;color:#1d2433;font:15px/1.45 system-ui,sans-serif}
+.lxs-dlg::backdrop{background:#0009}
+.lxs-dlg h2{margin:0 0 4px;font:700 24px "Pixelify Sans",ui-monospace,monospace}
+.lxs-dlg p{margin:4px 0 10px;color:#5b6170;font-size:14px}
+.lxs-slot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:2px solid #d9cda8;border-radius:10px;margin:8px 0;background:#fff}
+.lxs-slot.on{border-color:#d8392b;box-shadow:0 0 0 2px #d8392b33}
+.lxs-n{font:700 22px "Pixelify Sans",ui-monospace,monospace;color:#1d3a6e}
+.lxs-nm{font:700 18px "Pixelify Sans",ui-monospace,monospace}
+.lxs-s{font-size:13px;color:#5b6170}
+.lxs-dlg button,.lxs-dlg label.lxs-b{min-height:38px;padding:5px 12px;border-radius:7px;border:2px solid #1d2433;background:#fff;color:#1d2433;font:700 14px system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center}
+.lxs-dlg button.lxs-go{background:#d8392b;border-color:#d8392b;color:#fff}
+.lxs-dlg input[type=text]{width:7.5em;font:16px "Pixelify Sans",ui-monospace,monospace;padding:6px 8px;border:2px solid #1d2433;border-radius:7px;text-transform:uppercase}
+.lxs-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.lxs-msg{min-height:1.3em;font-size:13px;color:#5b6170;margin-top:8px}`;document.head.appendChild(s)}
+      const chip=document.createElement('button');chip.type='button';chip.className='lxs-chip';host.appendChild(chip);
+      const dlg=document.createElement('dialog');dlg.className='lxs-dlg';document.body.appendChild(dlg);
+      const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const paint=()=>{const f=api.active();chip.innerHTML=f?`Save file ${bound} · <b>${esc(f.name)}</b>`:'Choose a save file';chip.title=f?'Switch, export or import save files':'Your progress is not being kept in a save file'};
+      const body=(msg)=>{const fs=st.files;dlg.innerHTML=`<h2>Save files</h2><p>Each save file keeps your editor changes and tracker progress together, in this browser. Export one to keep a copy or to use it with pages saved on your computer.</p>`+
+        SLOTS.map(id=>{const f=fs[id];if(!f)return `<div class="lxs-slot"><span class="lxs-n">${id}</span><span class="lxs-s">Empty</span><span><input type="text" maxlength="${NAMEMAX}" placeholder="LINK" data-nm="${id}" aria-label="Name for save file ${id}"> <button class="lxs-go" data-new="${id}">New</button></span></div>`;
+          const s=api.stats(f);return `<div class="lxs-slot${bound===id?' on':''}"><span class="lxs-n">${id}</span><span><span class="lxs-nm">${esc(f.name)}</span><br><span class="lxs-s">${s.pct}% complete · ${s.palettes} palettes, ${s.dialogs} dialogs edited</span></span><span>${bound===id?'<span class="lxs-s">In use</span>':`<button class="lxs-go" data-use="${id}">Use</button>`} <button data-exp="${id}">Export</button></span></div>`}).join('')+
+        `<div class="lxs-row"><label class="lxs-b">Import save file…<input type="file" accept=".ladxsav,.json,application/json" hidden></label>${location.protocol.startsWith('http')?'<a href="../" style="color:inherit;font-size:14px">Copy or erase on the home page</a>':''}<span style="flex:1"></span><button data-close>Close</button></div><div class="lxs-msg" role="status">${esc(msg||'')}</div>`};
+      chip.onclick=()=>{body();dlg.showModal()};
+      dlg.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+        if(b.dataset.close!==undefined){dlg.close();return}
+        if(b.dataset.use){await api.select(b.dataset.use);body('Switched to save file '+b.dataset.use+'.')}
+        else if(b.dataset.new){const id=b.dataset.new,nm=dlg.querySelector(`[data-nm="${id}"]`).value;const useL=!Object.keys(st.files).length&&api.hasLegacy();await api.create(id,nm,useL);body(useL?'Created. Your progress from before save files was moved into it.':'Created save file '+id+'.')}
+        else if(b.dataset.exp){await api.exportFile(b.dataset.exp);body('Exported save file '+b.dataset.exp+'.')}});
+      dlg.addEventListener('change',async e=>{const inp=e.target;if(inp.type!=='file'||!inp.files[0])return;const t=await inp.files[0].text();inp.value='';
+        const id=api.firstEmpty();if(!id){body('All three save files are in use. Erase one on the home page first.');return}
+        const ok=await api.importText(t,id);body(ok?`Imported into save file ${id}.`:'That file isn’t an LADX Toolkit save file.')});
+      api.on(()=>{paint();if(dlg.open)body()});ready.then(paint);paint();
+      return{open(){body();dlg.showModal()}}}
+  };
+  addEventListener('pagehide',()=>{api.flushAll()});
+  return api;
+})();
+
+/* LXS:END */</script>
 <script>
 {
-  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-  const pct=parseFloat(get('koholint100.pct'));
-  if(!isNaN(pct)){
-    const el=document.getElementById('trStatus');el.textContent='';
-    const m=document.createElement('div');m.className='meter';const i=document.createElement('i');i.style.width=Math.min(100,pct)+'%';m.append(i);
-    const b=document.createElement('b');b.textContent=pct+'%';
-    el.append(m,b);
-  }
-  if(get('ladx-pal-autosave')){document.getElementById('edStatus').textContent='You have an autosaved project in this browser. Open your ROM to pick up where you left off.'}
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=t=>{$('fMsg').textContent=t};
+const heart=(fill)=>`<svg width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="${fill?'#d8392b':'none'}" stroke="currentColor" stroke-width=".6"/></svg>`;
+let armed={};
+function stat(f){return LXS.stats(f)}
+function paintTools(){
+  const f=LXS.active(),id=LXS.activeId();
+  const tr=$('trStatus'),ed=$('edStatus');
+  if(!f){tr.textContent='Choose a save file above to keep your progress.';ed.textContent='Needs your Link’s Awakening DX (USA) v1.2 ROM. It never leaves your computer.';return}
+  const s=stat(f);tr.textContent='';
+  const m=document.createElement('div');m.className='meter';const i=document.createElement('i');i.style.width=Math.min(100,s.pct)+'%';m.append(i);
+  const b=document.createElement('b');b.textContent=s.pct+'%';tr.append(m,b);
+  ed.textContent=(s.palettes||s.gfx||s.dialogs)?`Save file ${id} has ${s.palettes} palettes, ${s.gfx} tiles and ${s.dialogs} dialogs changed. Open your ROM to carry on.`:`Save file ${id} has no editor changes yet. Open your ROM to start.`;
+}
+function slotHtml(id){
+  const f=LXS.file(id),on=LXS.activeId()===id;
+  if(!f)return `<div class="fslot"><div class="hd"><span class="no">File ${id}</span></div><div class="fnew"><label for="nm${id}" class="fempty">New file</label><input id="nm${id}" maxlength="${LXS.NAMEMAX}" placeholder="LINK" autocomplete="off" spellcheck="false"><small>Up to ${LXS.NAMEMAX} letters, like the game.</small><button data-new="${id}">Start file ${id}</button></div></div>`;
+  const s=stat(f);
+  const hearts=Array.from({length:s.hearts},()=>heart(true)).join('');
+  const upd=new Date(f.updated);
+  return `<div class="fslot${on?' on':''}"><div class="hd"><span class="no">File ${id}</span><span class="nm">${esc(f.name)}</span>${on?'<span class="use">▶ In use</span>':''}</div>
+   <div class="hearts" title="${s.hearts} hearts${s.pieces?` and ${s.pieces}/4 of a heart`:''}">${hearts}${s.pieces?`<small style="align-self:center;font-size:13px;margin-left:4px">+${s.pieces}/4</small>`:''}</div>
+   <div class="ins" title="Instruments">${s.instruments.map(g=>`<i class="${g?'got':''}"></i>`).join('')}</div>
+   <div class="ln"><b>${s.pct}%</b> of the tracker · <b>${s.shells}</b>/26 seashells<br>Editor: ${s.palettes} palettes, ${s.gfx} tiles, ${s.dialogs} dialogs<br>Last saved ${upd.toLocaleDateString(undefined,{month:'short',day:'numeric'})}, ${upd.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</div>
+   <div class="fbtns">${on?'':`<button class="go" data-use="${id}">Use file ${id}</button>`}<button data-exp="${id}">Export</button><button data-ren="${id}">Rename</button><button data-cp="${id}">Copy</button><button class="warn" data-er="${id}">${armed[id]?'Press again to erase':'Erase'}</button></div></div>`;
+}
+function paint(){$('fs').innerHTML=LXS.SLOTS.map(slotHtml).join('');paintTools()}
+$('fs').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.new){const id=d.new,nm=$('nm'+id).value;const first=!Object.keys(LXS.files()).length&&LXS.hasLegacy();await LXS.create(id,nm,first);msg(first?`File ${id} started. Your earlier progress from this browser was moved into it.`:`File ${id} started and in use.`)}
+  else if(d.use){await LXS.select(d.use);msg(`Now using file ${d.use}. The editor and tracker will open it.`)}
+  else if(d.exp){await LXS.exportFile(d.exp);msg(`File ${d.exp} exported as a .ladxsav file.`)}
+  else if(d.cp){const to=LXS.firstEmpty();if(!to){msg('All three files are in use. Erase one to make room for a copy.');return}await LXS.copy(d.cp,to);msg(`File ${d.cp} copied to file ${to}.`)}
+  else if(d.er){const id=d.er;if(!armed[id]){armed[id]=true;paint();setTimeout(()=>{armed[id]=false;paint()},4000);return}armed[id]=false;await LXS.erase(id);msg(`File ${id} erased.`)}
+  else if(d.ren){const id=d.ren;const card=b.closest('.fslot');const nmEl=card.querySelector('.nm');const inp=document.createElement('input');inp.value=LXS.file(id).name;inp.maxLength=LXS.NAMEMAX;inp.setAttribute('aria-label','New name');inp.style.cssText='font:700 28px "Pixelify Sans",monospace;width:6.5em;padding:2px 6px;border:2px solid currentColor;border-radius:6px;background:var(--bg);color:var(--ink);text-transform:uppercase';nmEl.replaceWith(inp);inp.focus();inp.select();
+    const done=async ok=>{if(ok&&inp.value.trim())await LXS.rename(id,inp.value);paint()};inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')done(true);if(ev.key==='Escape')done(false)});inp.addEventListener('blur',()=>done(true))}
+});
+$('fs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('nm'))$('fs').querySelector(`[data-new="${e.target.id.slice(2)}"]`).click()});
+$('fImport').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();e.target.value='';
+  if(!LXS.parse(t)){msg('That file isn’t an LADX Toolkit save file.');return}
+  const id=LXS.firstEmpty();if(!id){msg('All three files are in use. Erase one first, then import.');return}
+  await LXS.importText(t,id);msg(`Imported into file ${id}, now in use.`)});
+LXS.on(paint);LXS.ready.then(paint);
 }
 </script>
 </body>
